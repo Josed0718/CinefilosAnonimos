@@ -40,9 +40,11 @@
 
 			<h3 th:text="${c.usuario.nombre} + ' en ' + ${c.pelicula.titulo}"></h3>
 			<p th:text="${c.texto}"></p>
-			<small th:text="${c.fechaCreacion}"></small> <br> <br> <a
-				class="btn-borrar"
-				th:href="@{'/admin/comentario/borrar/' + ${c.id}}"> Borrar </a>
+			<small th:text="${c.fechaCreacion}"></small> <br> <br>
+			<form th:action="@{'/admin/comentario/borrar/' + ${c.id}}"
+				method="post" style="display: inline">
+				<button type="submit" class="btn-borrar">Borrar</button>
+			</form>
 		</div>
 	</div>
 
