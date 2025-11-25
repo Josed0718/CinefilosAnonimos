@@ -1,0 +1,116 @@
+Cinéfilos Anónimos – README
+Descripción del Proyecto
+
+Cinéfilos Anónimos es una aplicación web desarrollada con Spring Boot, Thymeleaf y MySQL, cuyo objetivo es ofrecer un espacio donde los usuarios puedan consultar películas, calificarlas, comentarlas y ver opiniones de otros usuarios.
+El proyecto incluye un sistema de roles (ADMIN y USUARIO), manejo de sesiones, seguridad, filtros de contenido y un panel administrativo.
+
+Estado del Proyecto
+
+El proyecto está completamente funcional y listo para ejecución local.
+RECUERDA modificar el archivo application.properties con tu configuración local de MySQL.
+
+Tecnologías Utilizadas
+
+Java 17
+
+Spring Boot
+
+Spring Security
+
+Thymeleaf
+
+MySQL
+
+CSS
+
+JPA / Hibernate
+
+Configuración Inicial
+
+Antes de ejecutar, modifica en src/main/resources/application.properties:
+
+spring.datasource.url=jdbc:mysql://localhost:3306/proyecto
+spring.datasource.username=TU_USUARIO
+spring.datasource.password=TU_PASSWORD
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+
+Asegúrate de tener creada la base de datos:
+
+CREATE DATABASE proyecto;
+
+Queries necesarios para el funcionamiento del proyecto
+Roles iniciales
+INSERT INTO rol (nombre) VALUE ('ROLE_USUARIO');
+INSERT INTO rol (nombre) VALUE ('ROLE_ADMIN');
+
+Géneros
+INSERT INTO proyecto.genero (nombre) VALUES
+('Acción'),
+('Aventura'),
+('Comedia'),
+('Drama'),
+('Terror'),
+('Ciencia Ficción'),
+('Romance'),
+('Suspenso'),
+('Animación'),
+('Fantasía');
+
+Subgéneros
+INSERT INTO proyecto.subgenero (nombre, genero_id) VALUES
+('Artes Marciales', 1),
+('Superhéroes', 1),
+('Bélico', 1),
+('Supervivencia', 2),
+('Exploración', 2),
+('Comedia Romántica', 3),
+('Parodia', 3),
+('Comedia Negra', 3),
+('Biográfico', 4),
+('Histórico', 4),
+('Slasher', 5),
+('Sobrenatural', 5),
+('Psicológico', 5),
+('Distopía', 6),
+('Viajes en el Tiempo', 6),
+('Ciberpunk', 6),
+('Romance Juvenil', 7),
+('Drama Romántico', 7),
+('Crimen', 8),
+('Thriller Psicológico', 8),
+('Anime', 9),
+('Infantil', 9),
+('Épica', 10),
+('Magia', 10);
+
+Plataformas
+INSERT INTO plataforma (logo_url, nombre, website_url) VALUES
+('https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg', 'Netflix', 'https://www.netflix.com'),
+('https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png', 'Amazon Prime Video', 'https://www.primevideo.com'),
+('https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg', 'Disney+', 'https://www.disneyplus.com'),
+('https://www.newscaststudio.com/wp-content/uploads/2025/05/hbo-max-new-logo.jpg', 'Max (HBO Max)', 'https://www.max.com'),
+('https://cdn.mos.cms.futurecdn.net/v2/t:0,l:218,cw:563,ch:563,q:80,w:563/YjBgwnN48UkgkGH2Rss5QS.jpg', 'Apple TV+', 'https://www.apple.com/apple-tv-plus'),
+('https://store-images.s-microsoft.com/image/apps.33776.9007199266244356.f3c45420-71fd-4355-9b98-549eebf9b29c.3fc6451a-bdbe-4f22-b610-1a3b4289159f', 'Crunchyroll', 'https://www.crunchyroll.com');
+
+Asignar un usuario como ADMIN
+INSERT INTO usuario_rol (usuario_id, rol_id) VALUE (ID_DEL_USUARIO, ID_DEL_ROL_ADMIN);
+
+Cómo ejecutar el proyecto
+
+Importar el proyecto en Eclipse / IntelliJ como Maven Project.
+
+Asegurarse de tener MySQL ejecutándose.
+
+Revisar application.properties.
+
+Ejecutar la clase principal:
+CinefilosAnonimosApplication.java
+
+Elegir la opción:
+Run As → Spring Boot App
+
+La aplicación iniciará en:
+http://localhost:8080
+
