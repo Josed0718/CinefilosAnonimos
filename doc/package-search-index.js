@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"cinefilosAnonimos"},{"l":"cinefilosAnonimos.config"},{"l":"cinefilosAnonimos.controller"},{"l":"cinefilosAnonimos.dto"},{"l":"cinefilosAnonimos.model"},{"l":"cinefilosAnonimos.repository"},{"l":"cinefilosAnonimos.service"},{"l":"cinefilosAnonimos.service.impl"}];updateSearchResults();

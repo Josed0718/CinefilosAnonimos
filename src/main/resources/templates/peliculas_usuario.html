@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Películas</title>
+
+<link rel="stylesheet" th:href="@{/css/peliculas_usuario.css}">
+</head>
+<body>
+
+	<div class="topbar">
+
+		<img src="/img/logo.jpg" alt="Logo" style="height: 60px;">
+
+
+		<div style="display: flex; align-items: center; gap: 20px;">
+
+
+			<a th:href="@{/nosotros}"> Nosotros </a> <a
+				th:href="@{/usuario/perfil}"> Perfil </a> <a th:href="@{/logout}">
+				Cerrar sesión </a>
+
+		</div>
+
+	</div>
+
+
+
+	<div
+		style="padding: 30px; display: flex; gap: 20px; align-items: center;">
+		<form th:action="@{/usuario/peliculas}" method="get"
+			style="display: flex; gap: 10px; align-items: center;">
+
+			<label for="genero" style="font-weight: bold;">Género:</label> <select
+				name="generoId" id="genero"
+				style="padding: 5px; border-radius: 5px; background: #2b2b2b; color: white;">
+				<option value="">Todos</option>
+				<option th:each="g : ${generos}" th:value="${g.id}"
+					th:text="${g.nombre}" th:selected="${generoIdSeleccionado == g.id}"></option>
+			</select> <label for="subgenero" style="font-weight: bold;">Subgénero:</label>
+			<select name="subgeneroId" id="subgenero"
+				style="padding: 5px; border-radius: 5px; background: #2b2b2b; color: white;">
+				<option value="">Todos</option>
+				<option th:each="s : ${subgeneros}" th:value="${s.id}"
+					th:text="${s.nombre}"
+					th:selected="${subgeneroIdSeleccionado == s.id}"></option>
+			</select>
+
+
+			<button type="submit"
+				style="padding: 5px 10px; border-radius: 5px; background: #1dbf73; color: black; font-weight: bold;">Filtrar</button>
+		</form>
+	</div>
+
+
+	<div class="grid">
+
+		<div class="pelicula-card" th:each="p : ${peliculas}"
+			th:onclick="'location.href=\'/pelicula/' + ${p.id} + '\';'">
+
+
+			<img class="poster"
+				th:src="${p.posterUrl != null ? p.posterUrl : '/img/no_image.png'}"
+				alt="Poster no disponible">
+
+
+			<div class="titulo" th:text="${p.titulo}"></div>
+
+			<div class="calificacion" th:text="'⭐ ' + ${p.rankingPromedio}"></div>
+
+		</div>
+
+	</div>
+
+</body>
+<script>
+	if (!window.sessionStorage.getItem('reloaded')) {
+		window.sessionStorage.setItem('reloaded', 'true');
+		window.location.reload();
+	} else {
+		window.sessionStorage.removeItem('reloaded');
+	}
+</script>
+</html>

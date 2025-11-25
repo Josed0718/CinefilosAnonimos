@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8">
+<title>Perfil - Cinéfilos Anónimos</title>
+
+<link rel="stylesheet" th:href="@{/css/perfil.css}">
+
+</head>
+
+<body>
+
+
+	<div class="topbar">
+		<img src="/img/logo.jpg" alt="Logo">
+
+		<div>
+			<a th:href="@{/nosotros}">Nosotros</a> <a th:href="@{/logout}">Cerrar
+				sesión</a> <a th:href="@{/usuario/peliculas}">Inicio</a>
+		</div>
+	</div>
+
+
+	<div class="container">
+
+		<div class="profile-card">
+			<h1 class="nombre" th:text="${usuario.nombre}">Usuario</h1>
+
+
+			<span class="rango"
+				th:classappend="${usuario.rango == 'Nuevo'} ? ' rango-nuevo' :
+			                  (${usuario.rango == 'Cinéfilo Básico'} ? ' rango-basico' : ' rango-avanzado')"
+				th:text="${usuario.rango}"> </span>
+		</div>
+
+		<h2>Comentarios realizados</h2>
+
+		<div th:if="${#lists.isEmpty(comentarios)}">
+			<p style="color: #bbb;">No has realizado comentarios.</p>
+		</div>
+
+		<div th:each="c : ${comentarios}" class="comentario">
+			<h3 th:text="${c.pelicula.titulo}"></h3>
+			<p th:text="${c.texto}"></p>
+			<small th:text="${c.fechaCreacion}"></small>
+		</div>
+
+	</div>
+
+</body>
+</html>

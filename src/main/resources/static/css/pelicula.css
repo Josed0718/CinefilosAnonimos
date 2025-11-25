@@ -1,0 +1,131 @@
+body {
+	font-family: Arial, sans-serif;
+	background: #111;
+	color: white;
+	margin: 0;
+	padding: 0;
+}
+
+.topbar {
+	background: #222;
+	padding: 15px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.topbar a {
+	margin-left: 15px;
+	color: #1dbf73;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+.container {
+	max-width: 1000px;
+	margin: 30px auto;
+	padding: 0 20px;
+}
+
+.pelicula-info {
+	display: flex;
+	gap: 30px;
+	margin-bottom: 40px;
+}
+
+.pelicula-info img {
+	width: 300px;
+	height: 420px;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+.pelicula-detalle {
+	flex: 1;
+}
+
+.pelicula-detalle h1 {
+	margin-top: 0;
+	font-size: 32px;
+}
+
+.pelicula-detalle p {
+	margin: 5px 0;
+}
+
+.ranking {
+	color: #1dbf73;
+	font-weight: bold;
+}
+
+.comentarios {
+	margin-top: 50px;
+}
+
+.comentario-card {
+	background: #1b1b1b;
+	padding: 15px;
+	border-radius: 8px;
+	margin-bottom: 15px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.comentario-texto {
+	flex: 1;
+}
+
+.comentario-usuario {
+	font-weight: bold;
+	margin-bottom: 5px;
+}
+
+.likes {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.likes button {
+	background: #1dbf73;
+	border: none;
+	color: black;
+	font-weight: bold;
+	padding: 5px 10px;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+.likes span {
+	font-weight: bold;
+}
+
+.form-comentario {
+	margin-top: 30px;
+}
+
+.form-comentario textarea {
+	width: 100%;
+	height: 80px;
+	border-radius: 8px;
+	border: none;
+	padding: 10px;
+	margin-bottom: 10px;
+	resize: none;
+	font-family: Arial, sans-serif;
+}
+
+.form-comentario button {
+	background: #1dbf73;
+	border: none;
+	padding: 10px 20px;
+	font-weight: bold;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+.comentario-card:hover {
+	transform: scale(1.01);
+	transition: 0.1s;
+}

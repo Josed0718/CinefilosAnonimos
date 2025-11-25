@@ -1,0 +1,88 @@
+body {
+	font-family: Arial, sans-serif;
+	background: #111;
+	color: white;
+	margin: 0;
+	padding: 0;
+}
+
+.topbar {
+	background: #222;
+	padding: 15px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.topbar img {
+	height: 60px;
+}
+
+.topbar a {
+	margin-left: 15px;
+	color: #1dbf73;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+.container {
+	width: 70%;
+	margin: 40px auto;
+	background: #1b1b1b;
+	padding: 40px;
+	border-radius: 12px;
+	box-shadow: 0 0 15px #000;
+}
+
+.profile-card {
+	background: #222;
+	padding: 25px;
+	border-radius: 12px;
+	margin-bottom: 30px;
+}
+
+.nombre {
+	font-size: 28px;
+	font-weight: bold;
+	margin: 0;
+}
+
+.rango {
+	display: inline-block;
+	margin-top: 10px;
+	padding: 8px 15px;
+	border-radius: 10px;
+	font-size: 16px;
+	font-weight: bold;
+	color: black;
+}
+
+.rango-nuevo {
+	background: #888;
+}
+
+.rango-basico {
+	background: #e63946;
+}
+
+.rango-avanzado {
+	background: #f5c518;
+}
+
+.comentario {
+	background: #222;
+	padding: 18px;
+	border-radius: 10px;
+	margin-bottom: 15px;
+	border-left: 4px solid #1dbf73;
+}
+
+.comentario h3 {
+	margin: 0 0 5px 0;
+	font-size: 20px;
+	font-weight: bold;
+}
+
+.comentario p {
+	color: #ccc;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8">
+<title>Perfil Administrador - Cinéfilos Anónimos</title>
+
+
+<link rel="stylesheet" th:href="@{/css/perfil_admin.css}">
+
+</head>
+
+<body>
+
+
+	<div class="topbar">
+		<img src="/img/logo.jpg" alt="Logo">
+
+		<div>
+			<a th:href="@{/nosotros}">Nosotros</a> <a th:href="@{/admin/panel}">Panel
+				Admin</a> <a th:href="@{/logout}">Cerrar sesión</a> <a
+				th:href="@{/admin/peliculas}">Inicio</a>
+		</div>
+	</div>
+
+	<div class="container">
+
+		<div class="profile-card">
+			<h1 class="nombre" th:text="${usuario.nombre}">Administrador</h1>
+
+			<span class="rango"
+				th:classappend="${usuario.rango == 'Nuevo'} ? ' rango-nuevo' :
+			                  (${usuario.rango == 'Cinéfilo Básico'} ? ' rango-basico' : ' rango-avanzado')"
+				th:text="${usuario.rango}"> </span>
+		</div>
+
+		<h2>Todos los comentarios</h2>
+
+		<div th:each="c : ${comentarios}" class="comentario">
+
+			<h3 th:text="${c.usuario.nombre} + ' en ' + ${c.pelicula.titulo}"></h3>
+			<p th:text="${c.texto}"></p>
+			<small th:text="${c.fechaCreacion}"></small> <br> <br> <a
+				class="btn-borrar"
+				th:href="@{'/admin/comentario/borrar/' + ${c.id}}"> Borrar </a>
+		</div>
+	</div>
+
+</body>
+</html>

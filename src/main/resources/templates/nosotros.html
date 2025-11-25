@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nosotros - Cinéfilos Anónimos</title>
+
+
+<link rel="stylesheet" th:href="@{/css/nosotros.css}">
+</head>
+
+<body>
+
+
+	<div class="topbar"
+		style="background: #222; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+
+		<div class="logo" style="display: flex; align-items: center;">
+			<span style="font-size: 20px; font-weight: bold;">Cinéfilos
+				Anónimos</span>
+		</div>
+
+
+		<div>
+			<a class="boton-volver" sec:authorize="isAnonymous()" th:href="@{/}">
+				Volver </a> <a class="boton-volver" sec:authorize="hasRole('ADMIN')"
+				th:href="@{/admin/peliculas}"> Volver </a> <a class="boton-volver"
+				sec:authorize="hasRole('USUARIO')" th:href="@{/usuario/peliculas}">
+				Volver </a>
+
+
+		</div>
+	</div>
+
+
+
+	<div class="container">
+
+		<div class="hero">
+			<img src="/img/logo.jpg" alt="Cinéfilos Anónimos">
+
+			<div>
+				<h1>Nosotros</h1>
+				<p>
+					<strong>Cinéfilos Anónimos</strong> es una comunidad creada para
+					todos los amantes del cine y las series. Aquí podrás descubrir
+					nuevas películas, dejar una reseña, valorar títulos y votar los
+					mejores comentarios.
+				</p>
+
+				<a class="btn" sec:authorize="isAnonymous()" th:href="@{/}">
+					Explorar Películas </a> <a class="btn" sec:authorize="hasRole('ADMIN')"
+					th:href="@{/admin/peliculas}"> Explorar Películas </a> <a
+					class="btn" sec:authorize="hasRole('USUARIO')"
+					th:href="@{/usuario/peliculas}"> Explorar Películas </a>
+
+
+
+			</div>
+		</div>
+
+		<h2>¿Qué hacemos?</h2>
+		<p>Brindamos un espacio donde los usuarios puedan compartir
+			opiniones honestas, ordenar películas por ranking y encontrar
+			recomendaciones reales de otros cinéfilos.</p>
+
+		<div class="features">
+			<div class="feature">
+				<h3>Reseñas</h3>
+				<p>Deja una reseñas sobre tus peliculas favoritas</p>
+			</div>
+
+			<div class="feature">
+				<h3>Likes</h3>
+				<p>Vota los comentarios más útiles y mejora la experiencia de la
+					comunidad.</p>
+			</div>
+
+			<div class="feature">
+				<h3>Rankings</h3>
+				<p>Las películas aparecen ordenadas por su ranking promedio.
+					¡Deja tu puntuacion en cada pelicula!</p>
+			</div>
+
+			<div class="feature">
+				<h3>Filtros</h3>
+				<p>Filtra películas por género y subgénero fácilmente.</p>
+			</div>
+		</div>
+
+		<h2>Nuestra misión</h2>
+		<p>Crear un espacio sano y accesible donde cualquier persona pueda
+			compartir su pasión por el cine. Promovemos respeto, buenas reseñas y
+			contenido útil.</p>
+
+		<h2>¿Quieres colaborar?</h2>
+		<p>
+			Si deseas sugerir mejoras o reportar contenido escríbenos a: <a
+				href="mailto:info@cinefilosanonimos.com" style="color: #1dbf73;">u20241220791@usco.edu.co</a>.
+		</p>
+
+		<div class="footer">
+			<p>
+				Cinéfilos Anónimos.
+			</p>
+		</div>
+
+	</div>
+
+</body>
+</html>

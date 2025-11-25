@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Acceso Denegado</title>
+
+<link rel="stylesheet" th:href="@{/css/403.css}">
+</head>
+
+<body>
+
+	<div class="box">
+
+		<h1>Error 403</h1>
+		<h2>No tienes permiso para acceder a esta página</h2>
+
+
+		<a th:if="${#authorization.expression('hasRole(''USUARIO'')')}"
+			href="/usuario/peliculas" class="btn-volver"> Volver al inicio </a> <a
+			th:if="${!#authorization.expression('hasRole(''USUARIO'')')}"
+			href="/" class="btn-volver"> Volver al inicio </a>
+
+	</div>
+
+</body>
+</html>

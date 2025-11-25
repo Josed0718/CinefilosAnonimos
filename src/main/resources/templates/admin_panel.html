@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Panel de Administración</title>
+<link rel="stylesheet" th:href="@{/css/admin_panel.css}">
+</head>
+<body>
+
+
+	<div class="navbar">
+		<img src="/img/logo.jpg" alt="Logo" style="height: 60px;"> <a
+			th:href="@{/admin/panel}"> Panel Administrador </a>
+		<div>
+			<a th:href="@{/logout}">Cerrar sesión</a> <a
+				th:href="@{/admin/peliculas}"
+				style="background: #1dbf73; color: black; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">
+				← Volver </a>
+		</div>
+	</div>
+
+	<div class="container">
+
+		<h2>Registrar Película</h2>
+
+		<div class="card">
+
+
+			<form th:action="@{/admin/peliculas/registrar}" method="post"
+				th:object="${pelicula}">
+
+
+				<label>Título</label> <input th:field="*{titulo}" required>
+
+				<label>URL de la Imagen</label> <input th:field="*{posterUrl}"
+					placeholder="https://..." required> <label>Género</label> <select
+					id="genero" name="generoId" required>
+					<option value="">Seleccione...</option>
+					<option th:each="g : ${generos}" th:value="${g.id}"
+						th:text="${g.nombre}"></option>
+				</select> <label>Subgénero</label> <select id="subgenero" name="subgeneroId"
+					required>
+					<option value="">Seleccione un género...</option>
+				</select> <label>Plataformas</label> <select th:field="*{plataformas}"
+					multiple>
+					<option th:each="p : ${plataformas}" th:value="${p.id}"
+						th:text="${p.nombre}"
+						th:selected="${pelicula.plataformas.contains(p)}"></option>
+				</select> <small>Mantén presionada la tecla Ctrl (Cmd en Mac) para
+					seleccionar varias</small> <label>Sinopsis</label>
+				<textarea th:field="*{sinopsis}" rows="3" required></textarea>
+
+
+				<button type="submit">Guardar</button>
+
+			</form>
+
+		</div>
+	</div>
+
+
+	<script>
+    document.getElementById("genero").addEventListener("change", function () {
+        const generoId = this.value;
+        const subSelect = document.getElementById("subgenero");
+
+        if (!generoId) {
+            subSelect.innerHTML = "<option value=''>Seleccione un género...</option>";
+            return;
+        }
+
+        subSelect.innerHTML = "<option>Cargando...</option>";
+
+        fetch(`/admin/subgeneros/${generoId}`)
+            .then(resp => resp.json())
+            .then(data => {
+                subSelect.innerHTML = "<option value=''>Seleccione...</option>";
+
+                data.forEach(s => {
+                    const opt = document.createElement("option");
+                    opt.value = s.id;
+                    opt.textContent = s.nombre;
+                    subSelect.appendChild(opt);
+                });
+            });
+    });
+</script>
+
+</body>
+</html>

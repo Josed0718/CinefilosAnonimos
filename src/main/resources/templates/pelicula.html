@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title th:text="${pelicula.titulo}">Película</title>
+
+<link rel="stylesheet" th:href="@{/css/pelicula.css}">
+</head>
+<body>
+
+	<div class="topbar">
+		<img src="/img/logo.jpg" alt="Logo" style="height: 60px;">
+		<div>
+			<div th:if="${usuario == null}">
+				<a th:href="@{/login}">Iniciar sesión</a> <a th:href="@{/registro}">Registrarse</a>
+			</div>
+			<div th:if="${usuario != null}"
+				style="display: flex; align-items: center; gap: 10px;">
+				<a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+					th:href="@{/admin/peliculas}"
+					style="background: #1dbf73; color: black; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">
+					← Volver </a> <a
+					th:if="${!#authorization.expression('hasRole(''ADMIN'')')}"
+					th:href="@{/usuario/peliculas}"
+					style="background: #1dbf73; color: black; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">
+					← Volver </a> <a th:href="@{/logout}">Cerrar sesión</a> <a
+					th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+					th:href="@{/admin/panel}">Panel Admin</a>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="container">
+
+		<div class="pelicula-info">
+			<img
+				th:src="${pelicula.posterUrl != null ? pelicula.posterUrl : '/img/no_image.png'}"
+				alt="Poster no disponible">
+			<div class="pelicula-detalle">
+				<h1 th:text="${pelicula.titulo}">Título</h1>
+				<p>
+					<strong>Género:</strong> <span
+						th:text="${pelicula.genero?.nombre ?: 'Sin género'}">Genero</span>
+				</p>
+				<p>
+					<strong>Subgénero:</strong> <span
+						th:text="${pelicula.subgenero?.nombre ?: 'Sin subgénero'}">Subgenero</span>
+				</p>
+				<p>
+					<strong>Ranking promedio:</strong> <span class="ranking"
+						th:text="${pelicula.rankingPromedio ?: 0.0}">0.0</span>
+				</p>
+				<p th:if="${pelicula.sinopsis != null}"
+					th:text="${pelicula.sinopsis}">Descripción</p>
+
+				<p
+					th:if="${pelicula.plataformas != null && !pelicula.plataformas.isEmpty()}">
+					<strong>Disponible en:</strong> <br> <span
+						th:each="p : ${pelicula.plataformas}"
+						style="margin-right: 15px; display: inline-flex; align-items: center; gap: 8px;">
+						<img th:src="${p.logoUrl}" alt="Logo plataforma"
+						style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px;">
+						<a th:href="${p.websiteUrl}" th:text="${p.nombre}" target="_blank"
+						style="color: #1dbf73; text-decoration: none; font-weight: bold;">Plataforma</a>
+					</span>
+				</p>
+
+			</div>
+		</div>
+
+
+		<div th:if="${usuario != null}" style="margin-top: 20px;">
+			<form th:action="@{/pelicula/{id}/calificar(id=${pelicula.id})}"
+				method="post">
+				<label for="puntaje">Califica esta película:</label> <select
+					name="puntaje" id="puntaje">
+					<option th:value="0" th:selected="${calificacionUsuario == 0}">HORRIBLE</option>
+					<option th:value="1" th:selected="${calificacionUsuario == 1}">⭐</option>
+					<option th:value="2" th:selected="${calificacionUsuario == 2}">⭐⭐</option>
+					<option th:value="3" th:selected="${calificacionUsuario == 3}">⭐⭐⭐</option>
+					<option th:value="4" th:selected="${calificacionUsuario == 4}">⭐⭐⭐⭐</option>
+					<option th:value="5" th:selected="${calificacionUsuario == 5}">⭐⭐⭐⭐⭐</option>
+				</select>
+				<button type="submit"
+					style="background: #1dbf73; border: none; color: black; padding: 5px 10px; border-radius: 5px; font-weight: bold;">
+					Enviar</button>
+			</form>
+		</div>
+
+
+		<div class="comentarios">
+			<h2>Comentarios</h2>
+			<div th:each="c : ${comentarios}" class="comentario-card">
+				<div class="comentario-texto">
+					<div class="comentario-usuario" th:text="${c.usuario.nombre}">Usuario</div>
+					<div th:text="${c.texto}">Comentario...</div>
+
+					<small
+						th:text="'Creado: ' + ${#temporals.format(c.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></small>
+				</div>
+
+				<div class="likes"
+					style="display: flex; align-items: center; gap: 5px;">
+
+					<form
+						th:if="${usuario != null} and !${likesDelUsuario.contains(c.id)}"
+						th:action="@{/pelicula/{peliculaId}/like/{comentarioId}(peliculaId=${pelicula.id}, comentarioId=${c.id})}"
+						method="post">
+						<button type="submit">👍</button>
+					</form>
+
+					<form
+						th:if="${usuario != null} and ${likesDelUsuario.contains(c.id)}"
+						th:action="@{/pelicula/{peliculaId}/unlike/{comentarioId}(peliculaId=${pelicula.id}, comentarioId=${c.id})}"
+						method="post">
+						<button type="submit">👎</button>
+					</form>
+
+					<span th:text="${c.likesCount}">0</span>
+
+
+					<form th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+						th:action="@{/admin/comentario/borrar/{id}(id=${c.id})}"
+						method="post" style="margin-left: 10px;">
+						<button type="submit"
+							style="background: red; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+							Borrar</button>
+					</form>
+				</div>
+			</div>
+
+
+			<div class="form-comentario" th:if="${usuario != null}">
+				<form th:action="@{/pelicula/{id}/comentar(id=${pelicula.id})}"
+					method="post">
+					<textarea name="texto"
+						th:text="${comentarioUsuario != null ? comentarioUsuario.texto : ''}"
+						placeholder="Escribe tu comentario..."></textarea>
+					<button type="submit"
+						th:text="${comentarioUsuario != null ? 'Editar comentario' : 'Agregar comentario'}"></button>
+				</form>
+			</div>
+
+			<div th:if="${usuario == null}">
+				<p>
+					Debes <a th:href="@{/login}">iniciar sesión</a> para comentar o dar
+					like.
+				</p>
+			</div>
+		</div>
+	</div>
+
+</body>
+
+<script>
+	if (!window.sessionStorage.getItem('reloaded')) {
+		window.sessionStorage.setItem('reloaded', 'true');
+		window.location.reload();
+	} else {
+		window.sessionStorage.removeItem('reloaded');
+	}
+</script>
+</html>
