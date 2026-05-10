@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title th:text="${pelicula.titulo}">Película</title>
+
+<link rel="stylesheet" th:href="@{/css/pelicula.css}">
+</head>
+<body>
+
+	<div class="topbar">
+		<img src="/img/logo.jpg" alt="Logo" style="height: 60px;">
+		<div>
+			<div th:if="${usuario == null}" class="mensaje-login">
+				<a th:href="@{/}">Volver</a> <a th:href="@{/login}">Iniciar
+					sesión</a> <a th:href="@{/registro}">Registrarse</a>
+			</div>
+
+			<div th:if="${usuario != null}"
+				style="display: flex; align-items: center; gap: 10px;">
+
+				<a th:href="@{/logout}">Cerrar sesión</a>
+
+			</div>
+		</div>
+	</div>
+
+
+	<div class="container">
+
+		<div class="pelicula-info">
+			<div class="poster-container">
+				<img
+					th:src="${pelicula.posterUrl != null ? pelicula.posterUrl : '/img/no_image.png'}"
+					alt="Poster no disponible"> <a
+					th:if="${pelicula.posterUrl != null}"
+					th:href="${pelicula.posterUrl}" target="_blank"
+					class="credito-imagen"> FUENTE </a>
+			</div>
+
+			<div class="pelicula-detalle">
+				<h1 th:text="${pelicula.titulo}"></h1>
+
+				<p>
+					<strong>Género:</strong> <span
+						th:text="${pelicula.genero?.nombre ?: 'Sin género'}"></span>
+				</p>
+
+				<p>
+					<strong>Subgénero:</strong> <span
+						th:text="${pelicula.subgenero?.nombre ?: 'Sin subgénero'}"></span>
+				</p>
+
+				<p>
+					<strong>Ranking promedio:</strong> <span class="ranking"
+						th:text="${pelicula.rankingPromedio ?: 0.0}"></span>
+				</p>
+
+				<p th:if="${pelicula.sinopsis != null}"
+					th:text="${pelicula.sinopsis}"></p>
+
+				<!-- Plataformas -->
+				<p
+					th:if="${pelicula.plataformas != null && !pelicula.plataformas.isEmpty()}">
+					<strong>Disponible en:</strong> <br> <span
+						th:each="p : ${pelicula.plataformas}"
+						style="margin-right: 15px; display: inline-flex; align-items: center; gap: 8px;">
+						<img th:src="${p.logoUrl}" alt="Logo plataforma"
+						style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px;">
+						<a th:href="${p.websiteUrl}" th:text="${p.nombre}" target="_blank"
+						style="color: #1dbf73; text-decoration: none; font-weight: bold;"></a>
+					</span>
+				</p>
+
+
+
+				<!-- 🚨 MENSAJE SI NO ESTÁ LOGUEADO -->
+				<div th:if="${usuario == null}" style="margin-top: 15px;">
+					<p>
+						<strong> Debes iniciar sesión para calificar, comentar o
+							dar like.</strong>
+					</p>
+				</div>
+
+			</div>
+		</div>
+
+
+		<!-- COMENTARIOS -->
+		<div class="comentarios">
+			<h2>Comentarios</h2>
+
+			<div th:each="c : ${comentarios}" class="comentario-card">
+
+				<div class="comentario-texto">
+					<div class="comentario-usuario">
+						<span th:text="${c.usuario.nombre}">Usuario</span> <span
+							class="rango"
+							th:classappend="${c.usuario.rango == 'Nuevo'} ? ' rango-nuevo' :
+                          (${c.usuario.rango == 'Cinéfilo Básico'} ? ' rango-basico' : ' rango-avanzado')"
+							th:text="${c.usuario.rango}"> </span>
+					</div>
+					<div th:text="${c.texto}"></div>
+
+					<small
+						th:text="'Creado: ' + ${#temporals.format(c.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></small>
+				</div>
+
+				<br>
+				<div class="likes">
+					<span th:text="${c.likesCount}"> 0</span>
+				</div>
+				<p>👍</p>
+
+
+
+			</div>
+
+		</div>
+</body>
+</html>

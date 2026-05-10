@@ -1,0 +1,295 @@
+body {
+	font-family: Arial, sans-serif;
+	background: #111;
+	color: white;
+	margin: 0;
+	padding: 0;
+}
+
+.topbar {
+	background: #222;
+	padding: 15px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.topbar a {
+	margin-left: 15px;
+	color: #1dbf73;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+.container {
+	max-width: 1000px;
+	margin: 30px auto;
+	padding: 0 20px;
+}
+
+.pelicula-info {
+	display: flex;
+	gap: 30px;
+	margin-bottom: 40px;
+}
+
+.pelicula-info img {
+	width: 300px;
+	height: 420px;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+.pelicula-detalle {
+	flex: 1;
+}
+
+.pelicula-detalle h1 {
+	margin-top: 0;
+	font-size: 32px;
+}
+
+.pelicula-detalle p {
+	margin: 5px 0;
+}
+
+.ranking {
+	color: #1dbf73;
+	font-weight: bold;
+}
+
+/* ===== PLATAFORMAS (nuevo) ===== */
+.logo-plataforma {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+	display: block;
+}
+
+/* ===== MENSAJE LOGIN (nuevo) ===== */
+.mensaje-login {
+	margin-top: 15px;
+	padding: 10px;
+	background: #1b1b1b;
+	border-radius: 8px;
+	color: #ccc;
+}
+
+.mensaje-login a {
+	color: #1dbf73;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.mensaje-login a:hover {
+	text-decoration: underline;
+}
+
+/* ===== COMENTARIOS ===== */
+.comentarios {
+	margin-top: 50px;
+}
+
+.comentario-card {
+	background: #1b1b1b;
+	padding: 15px;
+	border-radius: 8px;
+	margin-bottom: 15px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	transition: transform 0.1s ease;
+}
+
+.comentario-card:hover {
+	transform: scale(1.01);
+}
+
+.comentario-texto {
+	flex: 1;
+}
+
+.rango {
+	display: inline-block;
+	margin-top: 10px;
+	padding: 8px 15px;
+	border-radius: 10px;
+	font-size: 16px;
+	font-weight: bold;
+	color: black;
+}
+
+.rango-nuevo {
+	background: #888;
+}
+
+.rango-basico {
+	background: #e63946;
+}
+
+.rango-avanzado {
+	background: #f5c518;
+}
+
+.comentario-usuario {
+	font-weight: bold;
+	margin-bottom: 5px;
+}
+
+.comentario-usuario .rango {
+	font-size: 12px;
+	padding: 4px 8px;
+	border-radius: 6px;
+}
+
+.likes {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.likes button {
+	background: #1dbf73;
+	border: none;
+	color: black;
+	font-weight: bold;
+	padding: 5px 10px;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: transform 0.1s ease;
+}
+
+.likes button:hover {
+	transform: scale(1.1);
+}
+
+.likes span {
+	font-weight: bold;
+}
+
+/* ===== FORM COMENTARIO ===== */
+.form-comentario {
+	margin-top: 30px;
+}
+
+.form-comentario textarea {
+	width: 100%;
+	height: 80px;
+	border-radius: 8px;
+	border: none;
+	padding: 10px;
+	margin-bottom: 10px;
+	resize: none;
+	font-family: Arial, sans-serif;
+	background: #222;
+	color: white;
+}
+
+.form-comentario button {
+	background: #1dbf73;
+	border: none;
+	padding: 10px 20px;
+	font-weight: bold;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: transform 0.1s ease;
+}
+
+.form-comentario button:hover {
+	transform: scale(1.05);
+}
+
+/* ===== BLOQUE RATING ===== */
+.bloque-rating {
+	margin-top: 25px;
+	padding: 15px;
+	background: #1b1b1b;
+	border-radius: 10px;
+	display: inline-block;
+}
+
+/* Label */
+.label-rating {
+	display: block;
+	margin-bottom: 10px;
+	font-weight: bold;
+	color: #ccc;
+}
+
+/* Estrellas */
+.rating {
+	direction: rtl;
+	display: inline-flex;
+	gap: 5px;
+}
+
+/* Oculta radios */
+.rating input {
+	display: none;
+}
+
+/* Estrellas base */
+.rating label {
+	font-size: 32px;
+	color: #333;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+/* Seleccionadas */
+.rating input:checked ~ label {
+	color: #1dbf73;
+}
+
+/* Hover */
+.rating label:hover, .rating label:hover ~ label {
+	color: #1dbf73;
+	transform: scale(1.1);
+}
+
+/* Botones reutilizados */
+.btn-enviar {
+	margin-top: 10px;
+	background: #1dbf73;
+	border: none;
+	color: black;
+	padding: 8px 15px;
+	border-radius: 6px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.btn-enviar:hover {
+	transform: scale(1.05);
+	box-shadow: 0 0 10px rgba(29, 191, 115, 0.4);
+}
+
+.poster-container {
+    position: relative;
+    width: 300px;
+}
+
+/* Imagen */
+.poster-container img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Crédito discreto */
+.credito-imagen {
+    position: absolute;
+    bottom: 5px;
+    right: 8px;
+    font-size: 10px;
+    color: black;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+/* Hover suave */
+.credito-imagen:hover {
+    color: #1dbf73;
+}
