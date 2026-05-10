@@ -105,7 +105,7 @@ public class SecurityConfig {
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
 		http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(auth -> auth
-				.requestMatchers("/login", "/registro", "/css/**", "/img/**", "/pelicula", "/", "/nosotros", "/403")
+				.requestMatchers("/login", "/registro", "/css/**", "/img/**", "/pelicula", "/", "/nosotros", "/403", "/{id}")
 				.permitAll().requestMatchers("/admin/**").hasRole("ADMIN").requestMatchers("/usuario/**")
 				.hasRole("USUARIO").anyRequest().authenticated())
 

@@ -8,14 +8,11 @@
 <body>
 
 
-	<div class="navbar">
-		<img src="/img/logo.jpg" alt="Logo" style="height: 60px;"> <a
-			th:href="@{/admin/panel}"> Panel Administrador </a>
+	<div class="topbar">
+		<img src="/img/logo.jpg" alt="Logo" style="height: 60px;"> 
 		<div>
-			<a th:href="@{/logout}">Cerrar sesión</a> <a
-				th:href="@{/admin/peliculas}"
-				style="background: #1dbf73; color: black; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">
-				← Volver </a>
+			<a th:href="@{/admin/peliculas}">Volver </a><a th:href="@{/logout}">Cerrar
+				sesión</a>
 		</div>
 	</div>
 

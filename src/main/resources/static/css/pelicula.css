@@ -76,9 +76,37 @@ body {
 	flex: 1;
 }
 
+.rango {
+	display: inline-block;
+	margin-top: 10px;
+	padding: 8px 15px;
+	border-radius: 10px;
+	font-size: 16px;
+	font-weight: bold;
+	color: black;
+}
+
+.rango-nuevo {
+	background: #888;
+}
+
+.rango-basico {
+	background: #e63946;
+}
+
+.rango-avanzado {
+	background: #f5c518;
+}
+
 .comentario-usuario {
 	font-weight: bold;
 	margin-bottom: 5px;
+}
+
+.comentario-usuario .rango {
+	font-size: 12px;
+	padding: 4px 8px;
+	border-radius: 6px;
 }
 
 .likes {
@@ -128,4 +156,99 @@ body {
 .comentario-card:hover {
 	transform: scale(1.01);
 	transition: 0.1s;
+}
+
+/* ===== BLOQUE RATING ===== */
+.bloque-rating {
+	margin-top: 25px;
+	padding: 15px;
+	background: #1b1b1b;
+	border-radius: 10px;
+	display: inline-block;
+}
+
+/* Label */
+.label-rating {
+	display: block;
+	margin-bottom: 10px;
+	font-weight: bold;
+	color: #ccc;
+}
+
+/* Estrellas */
+.rating {
+	direction: rtl;
+	display: inline-flex;
+	gap: 5px;
+}
+
+/* Oculta radios */
+.rating input {
+	display: none;
+}
+
+/* Estrellas base */
+.rating label {
+	font-size: 32px;
+	color: #333;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+/* Seleccionadas */
+.rating input:checked ~ label {
+	color: #1dbf73; /* verde de tu app */
+}
+
+/* Hover */
+.rating label:hover, .rating label:hover ~ label {
+	color: #1dbf73;
+	transform: scale(1.1);
+}
+
+/* Botón integrado al estilo */
+.btn-enviar {
+	margin-top: 10px;
+	background: #1dbf73;
+	border: none;
+	color: black;
+	padding: 8px 15px;
+	border-radius: 6px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.btn-enviar:hover {
+	transform: scale(1.05);
+	box-shadow: 0 0 10px rgba(29, 191, 115, 0.4);
+}
+/* Contenedor del poster */
+.poster-container {
+    position: relative;
+    width: 300px;
+}
+
+/* Imagen */
+.poster-container img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Crédito discreto */
+.credito-imagen {
+    position: absolute;
+    bottom: 5px;
+    right: 8px;
+    font-size: 10px;
+    color: black;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+/* Hover suave */
+.credito-imagen:hover {
+    color: #1dbf73;
 }

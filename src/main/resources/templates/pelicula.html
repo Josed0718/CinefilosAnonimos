@@ -17,15 +17,12 @@
 			<div th:if="${usuario != null}"
 				style="display: flex; align-items: center; gap: 10px;">
 				<a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
-					th:href="@{/admin/peliculas}"
-					style="background: #1dbf73; color: black; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">
-					← Volver </a> <a
+					th:href="@{/admin/peliculas}"> Volver </a> <a
 					th:if="${!#authorization.expression('hasRole(''ADMIN'')')}"
-					th:href="@{/usuario/peliculas}"
-					style="background: #1dbf73; color: black; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">
-					← Volver </a> <a th:href="@{/logout}">Cerrar sesión</a> <a
+					th:href="@{/usuario/peliculas}">Volver </a> <a
 					th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
-					th:href="@{/admin/panel}">Panel Admin</a>
+					th:href="@{/admin/panel}">Panel Admin</a><a th:href="@{/logout}">Cerrar
+					sesión</a>
 			</div>
 		</div>
 	</div>
@@ -34,25 +31,34 @@
 	<div class="container">
 
 		<div class="pelicula-info">
-			<img
-				th:src="${pelicula.posterUrl != null ? pelicula.posterUrl : '/img/no_image.png'}"
-				alt="Poster no disponible">
+			<div class="poster-container">
+				<img
+					th:src="${pelicula.posterUrl != null ? pelicula.posterUrl : '/img/no_image.png'}"
+					alt="Poster no disponible"> <a
+					th:if="${pelicula.posterUrl != null}"
+					th:href="${pelicula.posterUrl}" target="_blank"
+					class="credito-imagen"> FUENTE </a>
+			</div>
 			<div class="pelicula-detalle">
 				<h1 th:text="${pelicula.titulo}">Título</h1>
+
 				<p>
 					<strong>Género:</strong> <span
-						th:text="${pelicula.genero?.nombre ?: 'Sin género'}">Genero</span>
+						th:text="${pelicula.genero?.nombre ?: 'Sin género'}"></span>
 				</p>
+
 				<p>
 					<strong>Subgénero:</strong> <span
-						th:text="${pelicula.subgenero?.nombre ?: 'Sin subgénero'}">Subgenero</span>
+						th:text="${pelicula.subgenero?.nombre ?: 'Sin subgénero'}"></span>
 				</p>
+
 				<p>
 					<strong>Ranking promedio:</strong> <span class="ranking"
-						th:text="${pelicula.rankingPromedio ?: 0.0}">0.0</span>
+						th:text="${pelicula.rankingPromedio ?: 0.0}"></span>
 				</p>
+
 				<p th:if="${pelicula.sinopsis != null}"
-					th:text="${pelicula.sinopsis}">Descripción</p>
+					th:text="${pelicula.sinopsis}"></p>
 
 				<p
 					th:if="${pelicula.plataformas != null && !pelicula.plataformas.isEmpty()}">
@@ -62,38 +68,55 @@
 						<img th:src="${p.logoUrl}" alt="Logo plataforma"
 						style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px;">
 						<a th:href="${p.websiteUrl}" th:text="${p.nombre}" target="_blank"
-						style="color: #1dbf73; text-decoration: none; font-weight: bold;">Plataforma</a>
+						style="color: #1dbf73; text-decoration: none; font-weight: bold;"></a>
 					</span>
 				</p>
 
+				<div th:if="${usuario != null}" class="bloque-rating">
+					<form th:action="@{/pelicula/{id}/calificar(id=${pelicula.id})}"
+						method="post">
+
+						<label class="label-rating">Califica esta película:</label>
+
+						<div class="rating">
+							<input type="radio" id="star5" name="puntaje" value="5"
+								th:checked="${calificacionUsuario == 5}"
+								onchange="this.form.submit()"> <label for="star5">★</label>
+
+							<input type="radio" id="star4" name="puntaje" value="4"
+								th:checked="${calificacionUsuario == 4}"
+								onchange="this.form.submit()"> <label for="star4">★</label>
+
+							<input type="radio" id="star3" name="puntaje" value="3"
+								th:checked="${calificacionUsuario == 3}"
+								onchange="this.form.submit()"> <label for="star3">★</label>
+
+							<input type="radio" id="star2" name="puntaje" value="2"
+								th:checked="${calificacionUsuario == 2}"
+								onchange="this.form.submit()"> <label for="star2">★</label>
+
+							<input type="radio" id="star1" name="puntaje" value="1"
+								th:checked="${calificacionUsuario == 1}"
+								onchange="this.form.submit()"> <label for="star1">★</label>
+						</div>
+
+					</form>
+				</div>
+
 			</div>
 		</div>
-
-
-		<div th:if="${usuario != null}" style="margin-top: 20px;">
-			<form th:action="@{/pelicula/{id}/calificar(id=${pelicula.id})}"
-				method="post">
-				<label for="puntaje">Califica esta película:</label> <select
-					name="puntaje" id="puntaje">
-					<option th:value="0" th:selected="${calificacionUsuario == 0}">HORRIBLE</option>
-					<option th:value="1" th:selected="${calificacionUsuario == 1}">⭐</option>
-					<option th:value="2" th:selected="${calificacionUsuario == 2}">⭐⭐</option>
-					<option th:value="3" th:selected="${calificacionUsuario == 3}">⭐⭐⭐</option>
-					<option th:value="4" th:selected="${calificacionUsuario == 4}">⭐⭐⭐⭐</option>
-					<option th:value="5" th:selected="${calificacionUsuario == 5}">⭐⭐⭐⭐⭐</option>
-				</select>
-				<button type="submit"
-					style="background: #1dbf73; border: none; color: black; padding: 5px 10px; border-radius: 5px; font-weight: bold;">
-					Enviar</button>
-			</form>
-		</div>
-
-
+		<br>
 		<div class="comentarios">
 			<h2>Comentarios</h2>
 			<div th:each="c : ${comentarios}" class="comentario-card">
 				<div class="comentario-texto">
-					<div class="comentario-usuario" th:text="${c.usuario.nombre}">Usuario</div>
+					<div class="comentario-usuario">
+						<span th:text="${c.usuario.nombre}">Usuario</span> <span
+							class="rango"
+							th:classappend="${c.usuario.rango == 'Nuevo'} ? ' rango-nuevo' :
+                          (${c.usuario.rango == 'Cinéfilo Básico'} ? ' rango-basico' : ' rango-avanzado')"
+							th:text="${c.usuario.rango}"> </span>
+					</div>
 					<div th:text="${c.texto}">Comentario...</div>
 
 					<small

@@ -12,14 +12,8 @@
 <body>
 
 
-	<div class="topbar"
-		style="background: #222; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
-
-		<div class="logo" style="display: flex; align-items: center;">
-			<span style="font-size: 20px; font-weight: bold;">Cinéfilos
-				Anónimos</span>
-		</div>
-
+	<div class="topbar">
+		<img src="/img/logo.jpg" alt="Logo">
 
 		<div>
 			<a class="boton-volver" sec:authorize="isAnonymous()" th:href="@{/}">
@@ -27,8 +21,6 @@
 				th:href="@{/admin/peliculas}"> Volver </a> <a class="boton-volver"
 				sec:authorize="hasRole('USUARIO')" th:href="@{/usuario/peliculas}">
 				Volver </a>
-
-
 		</div>
 	</div>
 
@@ -100,9 +92,7 @@
 		</p>
 
 		<div class="footer">
-			<p>
-				Cinéfilos Anónimos.
-			</p>
+			<p>Cinéfilos Anónimos.</p>
 		</div>
 
 	</div>
